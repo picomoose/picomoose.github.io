@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something isn't working in one of picomoose's plugins.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** Please leave out serial numbers, access codes, passwords and email addresses, and check screenshots for them too.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      # Add each new plugin above "Not sure".
+      options:
+        - SL III Control
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: Look in the Stream Deck app under Preferences > Plugins. If you can't find it, say when you downloaded the plugin.
+      placeholder: "0.6.0"
+    validations:
+      required: true
+  - type: input
+    id: stream-deck
+    attributes:
+      label: Stream Deck model
+      placeholder: Stream Deck +
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device the plugin controls
+      description: For SL III Control, give the mixer model and its firmware version.
+      placeholder: StudioLive 16R, firmware 3.4.0
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Say what you did, what you expected and what happened instead. If the plugin's settings show a message at the top, copy it here.
+    validations:
+      required: true
+  - type: checkboxes
+    id: private-details
+    attributes:
+      label: Before you send
+      options:
+        - label: I've checked that this report has no serial numbers, access codes or other private details.
+          required: true
