@@ -56,7 +56,7 @@ article>.small{border-top:1px solid var(--line);padding-top:20px}
     <img src="assets/sl3.png" alt="">
     <div>
       <h2>SL III Control</h2>
-      <p class="soft">Control a PreSonus StudioLive Series III mixer from a Stream Deck.</p>
+      <p class="soft">Control a PreSonus StudioLive Series III mixer from your Stream Deck.</p>
     </div>
   </div>
   <div class="go">
@@ -65,24 +65,24 @@ article>.small{border-top:1px solid var(--line);padding-top:20px}
   </div>
 
   <details>
-    <summary>Set it up</summary>
-    <p>You need a Windows PC, the Stream Deck app 7.1 or later, PreSonus Universal Control, and one mixer connected by USB.</p>
+    <summary>Setup</summary>
+    <p>You'll need a Windows PC, the Stream Deck app 7.1 or later, PreSonus Universal Control and one mixer connected by USB.</p>
     <ol>
-      <li>Turn speakers and headphones down. The plugin moves the mixer's real levels.</li>
-      <li>If you have an early version called StudioLive, uninstall it under Preferences &gt; Plugins in the Stream Deck app.</li>
-      <li>Download the plugin file and double-click it.</li>
-      <li>Drag a control onto a key or dial and pick a channel. Its settings should say "Connected to" and your mixer's model.</li>
+      <li>Turn your speakers and headphones down. The plugin moves the real faders on your mixer.</li>
+      <li>Uninstall the old version, called StudioLive, if you have it. It's under Preferences &gt; Plugins in the Stream Deck app.</li>
+      <li>Download the plugin and double-click the file.</li>
+      <li>Drag a control onto a key or dial and pick a channel. You should see "Connected to" and your mixer's model at the top of its settings.</li>
     </ol>
   </details>
 
   <details>
-    <summary>Fix a problem</summary>
+    <summary>Common problems</summary>
     <dl>
-      <dt>"The PreSonus service isn't running"</dt><dd>Install Universal Control, or restart the PC.</dd>
-      <dt>"No mixer found"</dt><dd>Check that the mixer is on and its USB cable is plugged in.</dd>
-      <dt>"More than one mixer is connected"</dt><dd>Leave one connected, then restart the Stream Deck app.</dd>
-      <dt>Main doesn't respond</dt><dd>Protect Main is on by default. Press the Main level dial, or hold its key, to unlock it. Hold to mute. You can turn this off in any control's settings.</dd>
-      <dt>Pan doesn't work on a stereo pair</dt><dd>Turn off Panning in the pair's stereo link options, on the mixer or in Universal Control.</dd>
+      <dt>"The PreSonus service isn't running"</dt><dd>Install Universal Control. If you already have it, restart the PC.</dd>
+      <dt>"No mixer found"</dt><dd>Check that the mixer is on and the USB cable is plugged in.</dd>
+      <dt>"More than one mixer is connected"</dt><dd>Unplug all but one, then restart the Stream Deck app.</dd>
+      <dt>Main won't change or mute</dt><dd>Protect Main is on by default. To unlock the level, press the Main dial or hold the Main key. To mute, hold instead of pressing. You can turn Protect Main off in any control's settings.</dd>
+      <dt>Pan doesn't work on a stereo pair</dt><dd>Turn off Panning in the stereo link options for that pair, on the mixer or in Universal Control.</dd>
       <dt>dB readings don't match UC Surface</dt><dd>Update Universal Control to 5.1.1 or newer.</dd>
       <dt>UC Surface stops working after the PC sleeps</dt><dd>Restart Universal Control.</dd>
     </dl>
@@ -91,10 +91,10 @@ article>.small{border-top:1px solid var(--line);padding-top:20px}
   <details>
     <summary>Known limits</summary>
     <ul>
-      <li>Tested on a StudioLive 16R with firmware 3.4.0 and Universal Control 5.1.1. Other Series III models should work, but have not been tested.</li>
-      <li>It works over USB on Windows only.</li>
-      <li>Channel levels in subgroup and matrix mixes aren't supported.</li>
-      <li>Monitor and headphone outputs don't follow the Main level or mute.</li>
+      <li>I've tested it on a StudioLive 16R with firmware 3.4.0 and Universal Control 5.1.1. Other Series III models should work, but I haven't tested them.</li>
+      <li>It only works over USB, on Windows.</li>
+      <li>It can't change channel levels in subgroup or matrix mixes.</li>
+      <li>The Main level and mute don't affect the monitor and headphone outputs. Those have their own level on the mixer.</li>
     </ul>
   </details>
 
@@ -103,7 +103,7 @@ article>.small{border-top:1px solid var(--line);padding-top:20px}
 </main>
 
 <footer class="small">
-  <p>Problem reports are public and need a free GitHub account. Leave out serial numbers, access codes and other private details. <a href="https://github.com/picomoose/picomoose.github.io/issues">See past reports</a></p>
+  <p>You need a free GitHub account to report a problem. Reports are public, so leave out serial numbers, access codes and anything else private. <a href="https://github.com/picomoose/picomoose.github.io/issues">See past reports</a></p>
 </footer>
 </body>
 </html>
