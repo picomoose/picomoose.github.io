@@ -7,66 +7,69 @@
 <meta name="description" content="Downloads, setup steps, fixes and problem reports for picomoose's Stream Deck plugins.">
 <link rel="icon" href="assets/sl3.png">
 <style>
-@font-face{font-family:Outfit;src:url(assets/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--night:#00001a;--ink:#eef0fb;--soft:#a9b0d2;--line:#1d2450;--cyan:#1fe0f5;--violet:#7257ff}
+@font-face{font-family:"Big Shoulders";src:url(assets/big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(assets/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(assets/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--ink:#0d1030;--soft:#4d5270;--line:#d9ddef;--blue:#2340ff;--head:"Big Shoulders",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,sans-serif}
-html,body{overflow-x:clip}
-.bar,main,footer{max-width:1000px;margin:0 auto;padding-inline:24px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+.bar,main,footer{max-width:1080px;margin:0 auto;padding-inline:40px}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0}
-a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--cyan)}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:4px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:28px}
-h1{font-size:22px;font-weight:600;line-height:1.2}
-h1 span{font-weight:400;color:var(--soft);margin-left:8px}
+.bar{display:flex;align-items:center;gap:11px;padding-block:24px}
+.bar img{width:34px;height:34px;border-radius:8px}
+h1{font-size:19px;font-weight:600;line-height:1.2}
+h1 span{font-weight:400;color:var(--soft)}
 
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center;padding-block:72px 96px}
-h2{font-size:clamp(40px,6.4vw,64px);font-weight:600;line-height:1.02;letter-spacing:-.02em}
-.lead{font-size:21px;line-height:1.45;color:var(--soft);margin-top:18px;max-width:28em}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.go a{display:inline-flex;align-items:center;min-height:48px;padding:6px 26px;border-radius:24px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1.5px #4a5594}
-.go a:first-child{background:var(--cyan);color:var(--night);box-shadow:none}
-.go a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.go a:first-child:hover{background:#7deffb;box-shadow:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:center;padding-block:36px 64px}
+h2,h3{font-family:var(--head);font-weight:800}
+h2{font-size:clamp(82px,11.4vw,148px);line-height:.86;letter-spacing:-.01em}
+.lead{font-size:20px;line-height:1.42;color:var(--soft);margin-top:18px;max-width:25em;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.go a:first-child{background:var(--blue);color:#fff;box-shadow:none}
+.go a:hover{text-decoration:underline}
 
-/* The icon lights the wall behind it, like bias lighting behind a monitor. */
-.art{position:relative}
-.art::before{content:"";position:absolute;inset:-60% -46%;background:radial-gradient(31% 49% at 32% 50%,#12c8e08c,#12c8e033 55%,transparent),radial-gradient(31% 49% at 68% 50%,#6a4dff99,#6a4dff38 55%,transparent);animation:on 1.1s ease-out}
-.art img{position:relative;display:block;width:100%;height:auto}
-@keyframes on{from{opacity:0}}
+.art>*{display:block;width:100%;max-width:360px;height:auto;margin-inline:auto}
+/* The icon's faders and knobs move to their levels once, when the page opens. */
+.up{transform:translateY(var(--y));animation:up 1.1s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:var(--d)}
+.turn{transform:rotate(var(--a));animation:turn 1.1s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:var(--d)}
+@keyframes up{from{transform:translateY(270px)}}
+@keyframes turn{from{transform:rotate(-130deg)}}
 
-.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 48px;border-top:1px solid var(--line);padding-block:44px}
-h3{font-size:22px;font-weight:600;line-height:1.3}
-ol,ul{padding-left:1.25em;max-width:62ch}
-li+li{margin-top:10px}
-li::marker{color:var(--cyan)}
-.part p{max-width:62ch;margin-bottom:18px}
-dl div{display:grid;grid-template-columns:5fr 7fr;gap:2px 32px}
-dl div+div{margin-top:18px}
+.part{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 44px;border-top:1px solid var(--line);padding-block:40px}
+h3{font-size:34px;line-height:1.12}
+ol,ul{padding-left:1.25em;max-width:64ch}
+li+li{margin-top:9px}
+.part p{max-width:64ch}
+.part p+ol{margin-top:16px}
+dl div{display:grid;grid-template-columns:5fr 7fr;gap:2px 30px}
+dl div+div{margin-top:16px}
 dt{font-weight:600}
 dd{color:var(--soft)}
-.fine,footer{font-size:15px;color:var(--soft)}
-.fine{max-width:none}
-.fine p{margin:0;max-width:72ch}
+.fine{padding-bottom:12px}
+.fine p,footer p{font-size:15px;color:var(--soft);max-width:72ch}
 footer{padding-bottom:56px}
-footer p{max-width:72ch;margin-left:248px}
+footer p{margin-left:274px}
 
-@media(max-width:760px){
+@media(max-width:800px){
   .bar,main,footer{padding-inline:20px}
-  .bar{padding-block:20px}
-  .intro{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:44px 60px}
-  .art{width:168px;order:-1}
-  .lead{font-size:19px}
-  .part{grid-template-columns:minmax(0,1fr);padding-block:34px}
+  .intro{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:8px 44px}
+  .art{order:-1}
+  .art>*{max-width:240px;margin-left:0}
+  .part{grid-template-columns:minmax(0,1fr);padding-block:32px}
+  .fine{padding-bottom:12px}
   dl div{grid-template-columns:minmax(0,1fr)}
   footer p{margin-left:0}
 }
-@media(prefers-reduced-motion:reduce){.art::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.up,.turn{animation:none}}
 </style>
 </head>
 <body>
 <header class="bar">
+  <img src="assets/sl3.png" width="34" height="34" alt="">
   <h1>picomoose <span>Plugin support</span></h1>
 </header>
 
@@ -82,7 +85,33 @@ footer p{max-width:72ch;margin-left:248px}
         <a href="https://github.com/picomoose/picomoose.github.io/issues/new?template=report-a-problem.yml">Report a problem</a>
       </div>
     </div>
-    <div class="art"><img src="assets/sl3-art.webp" width="650" height="594" alt=""></div>
+    <div class="art">
+      <svg viewBox="0 0 652 595" aria-hidden="true">
+        <defs><linearGradient id="rim" gradientUnits="userSpaceOnUse" x2="652" y2="200"><stop stop-color="#1ff4f7"/><stop offset=".5" stop-color="#1fb0ff"/><stop offset="1" stop-color="#7257ff"/></linearGradient>
+          <clipPath id="slots"><rect x="109" y="192" width="36" height="331" rx="18"/><rect x="242" y="192" width="36" height="331" rx="18"/><rect x="375" y="192" width="36" height="331" rx="18"/><rect x="509" y="192" width="36" height="331" rx="18"/></clipPath></defs>
+        <rect width="652" height="595" rx="113" fill="url(#rim)"/><rect x="33" y="34" width="586" height="527" rx="82" fill="#020d26"/>
+        <g style="--y:39px;--a:-21deg;--d:0.10s">
+          <circle cx="127" cy="113" r="45" fill="#22e3d8"/><path class="turn" style="transform-origin:127px 113px" d="M127 101V79" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <rect x="109" y="192" width="36" height="331" rx="18" fill="#0d1f48"/>
+          <g clip-path="url(#slots)"><rect class="up" x="109" y="218" width="36" height="360" fill="#22e3d8"/></g><rect class="up" x="72" y="192" width="110" height="53" rx="26" fill="#45e7de"/>
+        </g>
+        <g style="--y:133px;--a:-52deg;--d:0.19s">
+          <circle cx="260" cy="113" r="45" fill="#1fb6ff"/><path class="turn" style="transform-origin:260px 113px" d="M260 101V79" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <rect x="242" y="192" width="36" height="331" rx="18" fill="#0d1f48"/>
+          <g clip-path="url(#slots)"><rect class="up" x="242" y="218" width="36" height="360" fill="#1fb6ff"/></g><rect class="up" x="205" y="192" width="110" height="53" rx="26" fill="#3ec0ff"/>
+        </g>
+        <g style="--y:22px;--a:5deg;--d:0.28s">
+          <circle cx="393" cy="113" r="45" fill="#3b86ff"/><path class="turn" style="transform-origin:393px 113px" d="M393 101V79" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <rect x="375" y="192" width="36" height="331" rx="18" fill="#0d1f48"/>
+          <g clip-path="url(#slots)"><rect class="up" x="375" y="218" width="36" height="360" fill="#3b86ff"/></g><rect class="up" x="338" y="192" width="110" height="53" rx="26" fill="#5697ff"/>
+        </g>
+        <g style="--y:78px;--a:-31deg;--d:0.37s">
+          <circle cx="527" cy="113" r="45" fill="#7a62ff"/><path class="turn" style="transform-origin:527px 113px" d="M527 101V79" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <rect x="509" y="192" width="36" height="331" rx="18" fill="#0d1f48"/>
+          <g clip-path="url(#slots)"><rect class="up" x="509" y="218" width="36" height="360" fill="#7a62ff"/></g><rect class="up" x="472" y="192" width="110" height="53" rx="26" fill="#8d78ff"/>
+        </g>
+      </svg>
+    </div>
   </div>
 
   <section class="part">
