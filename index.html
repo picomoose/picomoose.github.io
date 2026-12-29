@@ -99,10 +99,10 @@ footer p:last-child{margin:0}
       <h2>SL III Control</h2>
       <p>Control a PreSonus StudioLive Series III mixer from a Stream Deck or Stream Deck +, over USB.</p>
       <div class="go">
-        <a href="https://github.com/picomoose/picomoose_presonus_streamdeck_plugin/releases">Download</a>
+        <a href="https://github.com/picomoose/picomoose_presonus_streamdeck_plugin/releases/latest">Download</a>
         <a href="https://github.com/picomoose/picomoose.github.io/issues/new?template=report-a-problem.yml">Report a problem</a>
       </div>
-      <p class="small">Only test versions are out so far. They may not work properly. Earlier ones are called "picomoose's SL III Plugin".</p>
+      <p class="small">You can also try the <a href="https://github.com/picomoose/picomoose_presonus_streamdeck_plugin/releases/tag/unstable">newest test version</a>, which may not work properly. Earlier test versions are called "picomoose's SL III Plugin".</p>
     </div>
   </div>
   <p class="notice"><strong>This is an unofficial plugin. It is not made, endorsed or supported by PreSonus, Fender or Elgato.</strong> It relies on PreSonus and Elgato software that can change at any time. An update from any of these companies could break some features or stop the plugin from working entirely, and a fix may not be possible.</p>
@@ -114,7 +114,7 @@ footer p:last-child{margin:0}
         <li>A Windows PC with the mixer connected by USB.</li>
         <li>PreSonus Universal Control, installed. It doesn't have to be open.</li>
         <li>The Elgato Stream Deck app, version 7.1 or later.</li>
-        <li>One StudioLive Series III mixer connected at a time. The plugin has been tested on a StudioLive 16R. Other models should work, but have not been tested.</li>
+        <li>One StudioLive Series III mixer connected at a time. The plugin has been tested on a StudioLive 16R with firmware 3.4.0 and Universal Control 5.1.1. Other models should work, but have not been tested.</li>
       </ul>
     </section>
     <section>
@@ -138,6 +138,8 @@ footer p:last-child{margin:0}
       <div><dt>The Main level or mute doesn't respond</dt><dd>Protect Main is on by default. Press the Main level dial to unlock it, or hold the key. To mute Main, hold the control. You can turn Protect Main off at the bottom of any control's settings.</dd></div>
       <div><dt>Pan doesn't work on a stereo pair</dt><dd>Turn off Panning in that pair's stereo link options, on the mixer or in Universal Control.</dd></div>
       <div><dt>Every change happens twice, or controls fight each other</dt><dd>Check for the earlier version, called StudioLive, under Preferences &gt; Plugins and uninstall it. Both versions control the mixer.</dd></div>
+      <div><dt>The dB readings don't match UC Surface</dt><dd>Update Universal Control to 5.1.1 or newer. On a StudioLive 16R, an older version showed up to about 18 dB more than the plugin near the bottom of the fader.</dd></div>
+      <div><dt>UC Surface stops working after the PC sleeps</dt><dd>Restart Universal Control. This happens with or without the Stream Deck app running, and the plugin kept working in testing on a StudioLive 16R.</dd></div>
     </dl>
   </section>
 
@@ -145,7 +147,7 @@ footer p:last-child{margin:0}
     <h3>Known limits</h3>
     <ul class="plain">
       <li>It works over USB on Windows only.</li>
-      <li>Subgroup mixes, such as those on the 32SC, aren't supported yet.</li>
+      <li>Channel levels in subgroup and matrix mixes aren't supported.</li>
       <li>The monitor and headphone outputs have their own level on the mixer, so they don't follow the Main level or mute.</li>
     </ul>
   </section>
