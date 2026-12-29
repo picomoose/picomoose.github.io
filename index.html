@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picomoose plugin support</title>
+<meta name="description" content="Downloads, setup steps, fixes and problem reports for picomoose's Stream Deck plugins.">
+<link rel="icon" href="assets/sl3.png">
+<style>
+@font-face{font-family:Outfit;src:url(assets/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0b1e);--ink:light-dark(#10122b,#eceefb);--soft:light-dark(#4b4f6d,#b0b5d6);--line:light-dark(#d5d8e8,#2c3052);--link:light-dark(#2f49d1,#7fd8ff);--tint:light-dark(#e2fafc,#10284a);--night:#00001a;--cyan:#1fe8ee}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid #6d6bff;outline-offset:3px}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:600}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:600}
+h3{font-size:22px;font-weight:600;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,5vw,68px) max(20px,calc((100vw - 1120px)/2))}
+
+header{background:var(--night);color:#eceefb;display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,72px);align-items:center}
+header p{font-size:19px;color:#c3c8e8;margin:18px 0 0;max-width:34ch}
+.brand{font-size:24px;font-weight:600;margin:0 0 28px;color:#fff}
+.deck{background:linear-gradient(#24284a,#14162e);border-radius:28px;padding:clamp(12px,2.2vw,24px);box-shadow:inset 0 2px #434973,0 22px 0 -8px #0c0e24}
+.deck ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.2vw,14px)}
+.deck li{aspect-ratio:1;border-radius:14px;background:#05061a;box-shadow:inset 0 2px #000,0 1px #3a3f68}
+.deck a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;border-radius:14px;padding:4px;color:#00001a;background:var(--k);font-weight:600;font-size:clamp(13px,1.5vw,17px);line-height:1.12;text-decoration:none;transition:transform .12s}
+.deck a:hover{transform:scale(.95)}
+.deck img{width:100%;height:100%;border-radius:12px;display:block}
+.deck a.icon{padding:0;background:none}
+.knobs{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;margin-top:clamp(12px,2vw,22px)}
+.knobs i{width:min(52%,56px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#4a5080,#23274a);box-shadow:0 4px #090a1d;transform:rotate(var(--r))}
+.knobs i::before{content:"";display:block;width:4px;height:32%;margin:10% auto 0;border-radius:2px;background:#fff}
+
+.top{display:grid;grid-template-columns:112px 1fr;gap:28px;align-items:start}
+.top img{width:112px;height:112px;border-radius:22px}
+.top h2+p{font-size:20px;margin-top:10px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.go a,.report a.main{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--cyan);color:#00001a}
+.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.small{font-size:15px;color:var(--soft)}
+.notice{background:var(--tint);border-radius:14px;padding:18px 22px;margin:28px 0 0;max-width:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:44px}
+ol,.plain{margin:0;padding-left:1.3em}
+ol li,.plain li{margin-bottom:10px;padding-left:4px}
+.fixes{margin:0}
+.fixes div{display:grid;grid-template-columns:5fr 7fr;gap:6px clamp(20px,4vw,48px);padding:16px 0;border-top:1px solid var(--line)}
+.fixes dt{font-weight:600}
+.fixes dd{margin:0}
+.wide{margin-top:48px}
+
+.report{background:var(--cyan);color:#00001a}
+.report .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.report h2+p{margin-top:14px}
+.report a{color:#00001a}
+.report a.main{background:var(--night);color:#fff;margin-right:18px}
+.report .alt{display:inline-flex;align-items:center;min-height:48px}
+.report :focus-visible{outline-color:#00001a}
+footer{background:var(--night);color:#c3c8e8;font-size:15px}
+footer p:last-child{margin:0}
+@media(max-width:760px){header,.cols,.report .in{grid-template-columns:minmax(0,1fr)}header p{max-width:none}.brand{margin-bottom:18px}.top{grid-template-columns:minmax(0,1fr);gap:18px}.top img{width:84px;height:84px;border-radius:17px}.fixes div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.deck a{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div>
+    <p class="brand">picomoose</p>
+    <h1>Plugin support</h1>
+    <p>Downloads, setup steps and fixes for picomoose's Stream Deck plugins. Press a key to start.</p>
+  </div>
+  <nav class="deck" aria-label="Plugins and help">
+    <ul>
+      <!-- Top row: one key per plugin. Replace an empty key to add one. -->
+      <li><a class="icon" href="#sl3"><img src="assets/sl3.png" alt="SL III Control"></a></li>
+      <li class="off"></li>
+      <li class="off"></li>
+      <li class="off"></li>
+      <li><a style="--k:#1fe8ee" href="#report">Report a problem</a></li>
+      <li><a style="--k:#35b9ff" href="https://github.com/picomoose/picomoose.github.io/issues">See reports</a></li>
+      <li><a style="--k:#7f9dff" href="#private">Keep it private</a></li>
+      <li><a style="--k:#a695ff" href="#unofficial">Who makes these</a></li>
+    </ul>
+    <div class="knobs" aria-hidden="true"><i style="--r:-30deg"></i><i style="--r:42deg"></i><i style="--r:-24deg"></i><i style="--r:48deg"></i></div>
+  </nav>
+</header>
+
+<main>
+<!-- One <article> per plugin. Copy this whole block to add another. -->
+<article id="sl3" class="band">
+  <div class="top">
+    <img src="assets/sl3.png" alt="">
+    <div>
+      <h2>SL III Control</h2>
+      <p>Control a PreSonus StudioLive Series III mixer from a Stream Deck or Stream Deck +, over USB.</p>
+      <div class="go">
+        <a href="https://github.com/picomoose/picomoose_presonus_streamdeck_plugin/releases">Download</a>
+        <a href="https://github.com/picomoose/picomoose.github.io/issues/new?template=report-a-problem.yml">Report a problem</a>
+      </div>
+      <p class="small">Only test versions are out so far. They may not work properly. Earlier ones are called "picomoose's SL III Plugin".</p>
+    </div>
+  </div>
+  <p class="notice"><strong>This is an unofficial plugin. It is not made, endorsed or supported by PreSonus, Fender or Elgato.</strong> It relies on PreSonus and Elgato software that can change at any time. An update from any of these companies could break some features or stop the plugin from working entirely, and a fix may not be possible.</p>
+
+  <div class="cols">
+    <section>
+      <h3>What you need</h3>
+      <ul class="plain">
+        <li>A Windows PC with the mixer connected by USB.</li>
+        <li>PreSonus Universal Control, installed. It doesn't have to be open.</li>
+        <li>The Elgato Stream Deck app, version 7.1 or later.</li>
+        <li>One StudioLive Series III mixer connected at a time. The plugin has been tested on a StudioLive 16R. Other models should work, but have not been tested.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Set it up</h3>
+      <ol>
+        <li>Turn speakers and headphones down. The plugin moves the mixer's real levels.</li>
+        <li>If you have an earlier version called StudioLive, uninstall it in the Stream Deck app under Preferences &gt; Plugins.</li>
+        <li>Download the <code>.streamDeckPlugin</code> file and double-click it.</li>
+        <li>In the Stream Deck app, drag one of the plugin's controls onto a key or dial and pick a channel.</li>
+        <li>Check the line at the top of the control's settings. It should say "Connected to" and your mixer's model.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="wide">
+    <h3>Fix a problem</h3>
+    <dl class="fixes">
+      <div><dt>"The PreSonus service isn't running"</dt><dd>Install Universal Control, or restart the PC if it's already installed.</dd></div>
+      <div><dt>"No mixer found"</dt><dd>Check that the mixer is on and its USB cable is plugged in.</dd></div>
+      <div><dt>"More than one mixer is connected"</dt><dd>Leave one mixer connected, then restart the Stream Deck app.</dd></div>
+      <div><dt>The Main level or mute doesn't respond</dt><dd>Protect Main is on by default. Press the Main level dial to unlock it, or hold the key. To mute Main, hold the control. You can turn Protect Main off at the bottom of any control's settings.</dd></div>
+      <div><dt>Pan doesn't work on a stereo pair</dt><dd>Turn off Panning in that pair's stereo link options, on the mixer or in Universal Control.</dd></div>
+      <div><dt>Every change happens twice, or controls fight each other</dt><dd>Check for the earlier version, called StudioLive, under Preferences &gt; Plugins and uninstall it. Both versions control the mixer.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wide">
+    <h3>Known limits</h3>
+    <ul class="plain">
+      <li>It works over USB on Windows only.</li>
+      <li>Subgroup mixes, such as those on the 32SC, aren't supported yet.</li>
+      <li>The monitor and headphone outputs have their own level on the mixer, so they don't follow the Main level or mute.</li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<section id="report" class="band report">
+  <div class="in">
+    <div>
+      <h2>Report a problem</h2>
+      <p>The form asks for the plugin and its version, your Stream Deck model, the device you're controlling and what happened. You need a free GitHub account to send it.</p>
+      <a class="main" href="https://github.com/picomoose/picomoose.github.io/issues/new?template=report-a-problem.yml">Open the form</a>
+      <a class="alt" href="https://github.com/picomoose/picomoose.github.io/issues">See reports so far</a>
+    </div>
+    <div id="private">
+      <h3>Keep private details out</h3>
+      <p>Reports are public, and anyone can read them. Don't post serial numbers, access codes, passwords, email addresses or log files. Check your screenshots for them too.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="unofficial" class="band">
+  <p>picomoose is an independent plugin maker. These plugins are unofficial, and are not made, endorsed or supported by Elgato or by the makers of the devices they control.</p>
+  <p>Product names belong to their owners and are used here only to say what each plugin works with.</p>
+</footer>
+</body>
+</html>
