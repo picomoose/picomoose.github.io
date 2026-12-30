@@ -50,9 +50,7 @@ h2{font-size:clamp(82px,11.4vw,148px);line-height:.86;letter-spacing:-.01em}
 @keyframes up{from{transform:translateY(270px)}}
 @keyframes turn{from{transform:rotate(-130deg)}}
 
-.photo{margin:0 0 56px}
-.photo img{display:block;width:100%;height:auto;background:#0b0806}
-figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.photo{display:block;width:100%;max-width:440px;height:auto;background:#0b0806}
 
 .part{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 44px;border-top:1px solid var(--line);padding-block:40px}
 h3{font-size:34px;line-height:1.12}
@@ -73,7 +71,6 @@ footer p{margin-left:274px}
   .bar,main,footer{padding-inline:20px}
   .intro{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:8px 44px}
   .art{order:-1}
-  .photo{margin-bottom:40px}
   .art>*{max-width:240px;margin-left:0}
   .part{grid-template-columns:minmax(0,1fr);padding-block:32px}
   .fine{padding-bottom:12px}
@@ -130,11 +127,6 @@ footer p{margin-left:274px}
     </div>
   </div>
 
-  <figure class="photo">
-    <img src="assets/sl3-stream-deck-1000.webp" srcset="assets/sl3-stream-deck-1000.webp 1000w, assets/sl3-stream-deck-2000.webp 2000w" sizes="(max-width:800px) calc(100vw - 40px), (max-width:1080px) calc(100vw - 80px), 1000px" width="2000" height="1467" loading="lazy" alt="A Stream Deck + with the plugin on it. The keys show the selected mix, solos, a mute for Main and dial modes. The strip above the four dials shows levels in dB for Main, Game PC, Stream PC and Spotify.">
-    <figcaption>The plugin on a Stream Deck +</figcaption>
-  </figure>
-
   <section class="part">
     <h3>Setup</h3>
     <div>
@@ -187,6 +179,11 @@ footer p{margin-left:274px}
         <li>The plugin's text in other languages</li>
       </ul>
     </div>
+  </section>
+
+  <section class="part">
+    <h3>On a Stream Deck&nbsp;+</h3>
+    <img class="photo" src="assets/sl3-stream-deck.webp" width="1000" height="959" loading="lazy" alt="A Stream Deck + with the plugin on it. The keys show the selected mix, solos, a mute for Main and dial modes. The strip above the four dials shows levels in dB for Main, Game PC, Stream PC and Spotify.">
   </section>
 
   <section class="part fine">
