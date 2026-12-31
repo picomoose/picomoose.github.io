@@ -12,6 +12,8 @@ To report a problem, use the [report form](https://github.com/picomoose/picomoos
 
 The picture and text shown when someone shares a link to the page come from the `og:` tags at the top of `index.html` and `assets/sl3-preview.png` (1200 by 630 pixels). There is one preview for the whole page, so make it cover every plugin once there is more than one.
 
+The page title and description at the top of `index.html` are what Google can show in search results. They cover the whole page too. `sitemap.xml` lists the page for search engines, and `robots.txt` tells them where to find it. If you add another page, add its address to `sitemap.xml`.
+
 Changes on `main` go live within about 10 minutes.
 
 Cloudflare Web Analytics counts the visits, through the script at the end of `index.html`. The numbers are in the Cloudflare dashboard, under Web Analytics.
