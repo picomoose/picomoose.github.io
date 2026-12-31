@@ -20,7 +20,7 @@ body:
     attributes:
       label: Plugin version
       description: Look in the Stream Deck app under Preferences > Plugins. If you can't find it, say when you downloaded the plugin.
-      placeholder: "0.7.5"
+      placeholder: "0.8.1"
     validations:
       required: true
   - type: input

@@ -149,6 +149,7 @@ footer p{margin-left:274px}
         <div><dt>Main won't change or mute</dt><dd>Protect Main is on by default. To unlock the level, press the Main dial or hold the Main key. To mute, hold instead of pressing. You can turn Protect Main off in any control's settings.</dd></div>
         <div><dt>Pan doesn't work on a stereo pair</dt><dd>Turn off Panning in the stereo link options for that pair, on the mixer or in Universal Control.</dd></div>
         <div><dt>dB readings don't match UC Surface</dt><dd>Update Universal Control to 5.1.1 or newer.</dd></div>
+        <div><dt>An automation key shows an alert</dt><dd>At least one move couldn't run. Check that every move is filled in. If the key has Reverse ticked and its moves start from "Current state", it also shows an alert after Stream Deck restarts or the mixer disconnects, because the plugin no longer knows where the controls were.</dd></div>
         <div><dt>UC Surface stops working after the PC sleeps</dt><dd>Restart Universal Control.</dd></div>
     </dl>
   </section>
@@ -158,8 +159,11 @@ footer p{margin-left:274px}
     <ul>
       <li>I've tested it on a StudioLive 16R with firmware 3.4.0 and Universal Control 5.1.1. An early user tested it with a StudioLive 32SC. Other Series III models should work, but I haven't tested them.</li>
       <li>I haven't tested the aux and tape inputs on a mixer yet. On the digital and FX returns, I've only tried level and mute.</li>
+      <li>I've only tried a short automation on the 16R. A key with twelve moves has only run on a simulated mixer. Don't try automation for the first time during a show, stream or recording.</li>
       <li>It only works over USB, on Windows.</li>
       <li>It can't change channel or DCA levels in subgroup or matrix mixes.</li>
+      <li>Automation can't move DCAs yet. A key can hold up to twelve moves, and at most eight of them can be pans or sends. A linked stereo pair counts as one.</li>
+      <li>Automation may sound steppy with more than twelve controls moving at once, or more than eight pans and sends.</li>
       <li>The Main level and mute don't affect the monitor and headphone outputs. Those have their own level on the mixer.</li>
     </ul>
   </section>
@@ -175,7 +179,6 @@ footer p{margin-left:274px}
         <li>Mute groups</li>
         <li>FX buses in the mix selector</li>
         <li>Scene switching</li>
-        <li>Automation for faders, pans, mutes and solos. You'll choose what moves, where it goes and how long it takes, at a steady speed or eased.</li>
         <li>The plugin's text in other languages</li>
       </ul>
     </div>
