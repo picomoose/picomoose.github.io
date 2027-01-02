@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://picomoose.github.io/sitemap.xml
